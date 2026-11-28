@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"iter"
 	"slices"
-	"strconv"
 	"strings"
 
 	"github.com/robryanx/everybodycodes/util"
@@ -43,34 +42,33 @@ func part3() int {
 func inputTotal(strSeq iter.Seq[string]) int {
 	total := 0
 	for line := range strSeq {
-		lesserThan := map[string]map[string]struct{}{}
+		lesserThan := map[int8]map[int8]struct{}{}
 
 		for rule := range strings.SplitSeq(line, " ") {
-			var greater string
-			var lesser string
+			var greater int8
+			var lesser int8
 
-			if strings.Contains(rule, "<") {
-				alloys := strings.Split(rule, "<")
-				greater = alloys[1]
-				lesser = alloys[0]
+			if rule[1] == '<' {
+				lesser = int8(rule[0]) - '0'
+				greater = int8(rule[2]) - '0'
 			} else {
-				alloys := strings.Split(rule, ">")
-				greater = alloys[0]
-				lesser = alloys[1]
+				greater = int8(rule[0]) - '0'
+				lesser = int8(rule[2]) - '0'
+
 			}
 
 			if _, ok := lesserThan[greater]; !ok {
-				lesserThan[greater] = map[string]struct{}{}
+				lesserThan[greater] = map[int8]struct{}{}
 			}
 			if _, ok := lesserThan[lesser]; !ok {
-				lesserThan[lesser] = map[string]struct{}{}
+				lesserThan[lesser] = map[int8]struct{}{}
 			}
 			delete(lesserThan[greater], lesser)
 			lesserThan[lesser][greater] = struct{}{}
 		}
 
 		// find first
-		placed := []string{}
+		placed := []int8{}
 		for i, lesser := range lesserThan {
 			if len(lesser) == 0 {
 				placed = append(placed, i)
@@ -97,12 +95,24 @@ func inputTotal(strSeq iter.Seq[string]) int {
 				}
 			}
 		}
+		total += numJoin(placed)
+	}
 
-		num, err := strconv.Atoi(strings.Join(placed, ""))
-		if err != nil {
-			panic(err)
-		}
-		total += num
+	return total
+}
+
+func numJoin(num []int8) int {
+	total := 0
+	for i := range num {
+		total += int(num[i]) * pow(10, len(num)-i-1)
+	}
+	return total
+}
+
+func pow(base, exponent int) int {
+	total := 1
+	for range exponent {
+		total *= base
 	}
 
 	return total
