@@ -12,6 +12,7 @@ import (
 // Day parts are expected in output order: part 1, part 2, part 3.
 var expectations = map[string][]string{
 	"1": {"1472", "330", "629094"},
+	"2": {"369240", "59321327517", "604529336016"},
 }
 
 func TestDays2026(t *testing.T) {
