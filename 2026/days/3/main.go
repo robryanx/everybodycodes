@@ -84,8 +84,7 @@ func part3() int {
 
 		found := false
 		for i := vote - 1; i > vote/10; i-- {
-			checkVote := strconv.Itoa(i)
-			if decimal(strs[1], checkVote) == row {
+			if decimalInt(strs[1], i) == row {
 				found = true
 				break
 			}
@@ -109,4 +108,28 @@ func decimal(iso, vote string) int {
 	}
 
 	return row
+}
+
+func decimalInt(iso string, vote int) int {
+	isoLen := len(iso)
+	voteLen := intLen(vote)
+	row := 0
+	offset := isoLen - voteLen%isoLen
+
+	for i := voteLen - 1; i >= 0; i-- {
+		row += (vote % 10) * pow(int(iso[(i+offset)%isoLen]-'0'), voteLen-i-1)
+		vote /= 10
+	}
+
+	return row
+}
+
+func intLen(i int) int {
+	count := 0
+	for i > 0 {
+		i /= 10
+		count++
+	}
+
+	return count
 }

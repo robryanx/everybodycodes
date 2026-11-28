@@ -28,7 +28,7 @@ func BenchmarkPart2(b *testing.B) {
 	}
 }
 
-// BenchmarkPart3-16             42          24808985 ns/op         6015781 B/op    1195991 allocs/op
+// BenchmarkPart3-16             73          14555227 ns/op           37656 B/op        774 allocs/op
 func BenchmarkPart3(b *testing.B) {
 	b.ReportAllocs()
 	for b.Loop() {
